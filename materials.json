@@ -1,0 +1,43 @@
+{
+  "subjects": [
+    "Mathematics",
+    "Computer Science",
+    "Physics",
+    "Chemistry",
+    "Biology",
+    "History",
+    "English",
+    "Economics",
+    "Psychology",
+    "Statistics"
+  ],
+  "resources": {
+    "Mathematics": [
+      "Khan Academy: https://www.khanacademy.org/math",
+      "Wolfram Alpha: https://www.wolframalpha.com",
+      "Mathway: https://www.mathway.com"
+    ],
+    "Computer Science": [
+      "freeCodeCamp: https://www.freecodecamp.org",
+      "GeeksforGeeks: https://geeksforgeeks.org",
+      "LeetCode: https://leetcode.com"
+    ],
+    "Physics": [
+      "Khan Academy Physics: https://www.khanacademy.org/science/physics",
+      "Physics Classroom: https://www.physicsclassroom.com"
+    ],
+    "Chemistry": [
+      "Khan Academy Chemistry: https://www.khanacademy.org/science/chemistry",
+      "ChemLibreTexts: https://chem.libretexts.org"
+    ],
+    "Biology": [
+      "Khan Academy Biology: https://www.khanacademy.org/science/biology",
+      "BioNinja: https://ib.bioninja.com.au"
+    ],
+    "general": [
+      "YouTube Learning: https://www.youtube.com",
+      "Quizlet: https://quizlet.com",
+      "Coursera: https://www.coursera.org"
+    ]
+  }
+}

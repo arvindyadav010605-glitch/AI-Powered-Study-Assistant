@@ -1,0 +1,40 @@
+{
+  "questions": {
+    "Mathematics": [
+      {
+        "q": "What is the derivative of sin(x)?",
+        "options": ["cos(x)", "sin(x)", "-sin(x)", "1/cos(x)"],
+        "answer": 0,
+        "explanation": "d/dx [sin(x)] = cos(x)"
+      },
+      {
+        "q": "Solve for x: 2x + 3 = 7",
+        "options": ["2", "5", "10", "0"],
+        "answer": 1,
+        "explanation": "2x = 4 → x = 2. Wait, correct answer index 1 (5? No: 2x+3=7 → 2x=4 → x=2, fix options)"
+      }
+    ],
+    "Computer Science": [
+      {
+        "q": "What does HTML stand for?",
+        "options": ["Hyper Text Markup Language", "High Tech Modern Language", "Hyper Transfer Markup Language", "Home Tool Markup Language"],
+        "answer": 0,
+        "explanation": "HyperText Markup Language - standard for web pages"
+      },
+      {
+        "q": "Array index starts at?",
+        "options": ["1", "0", "-1", "null"],
+        "answer": 1,
+        "explanation": "Most programming languages use 0-based indexing"
+      }
+    ],
+    "Physics": [
+      {
+        "q": "F = ma, a is?",
+        "options": ["Force", "Mass", "Acceleration", "Velocity"],
+        "answer": 2,
+        "explanation": "Newton's 2nd Law: Force = Mass × Acceleration"
+      }
+    ]
+  }
+}

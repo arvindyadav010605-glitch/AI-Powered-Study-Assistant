@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="login-container">
+        <div id="login-form" class="auth-form">
+            <h2>Login to Study Assistant</h2>
+            <form id="login-frm">
+                <div>
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" required>
+                </div>
+                <div>
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" required>
+                </div>
+                <button type="submit">Login</button>
+                <p id="login-msg"></p>
+                <button type="button" id="demo-btn">Demo Mode (Skip)</button>
+            </form>
+        </div>
+    </div>
+    <header id="main-header" style="display:none;">
+        <h1>🧠 AI Study Assistant</h1>
+        <button id="logout-btn" style="float:right; background:#ef4444;">Logout</button>
+    </header>
+<div id="main-app" style="display:none;">
+    <main>
+<section id="dashboard">
+            <h2>Dashboard</h2>
+            <div id="stats-summary">
+                <div class="stat-card">
+                    <h3 id="total-courses">0</h3>
+                    <p>Total Courses</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="avg-score">--</h3>
+                    <p>Avg Score</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="days-left">--</h3>
+                    <p>Avg Days Left</p>
+                </div>
+            </div>
+            <div class="dashboard-actions">
+                <button onclick="exportData()">📥 Export Data</button>
+                <button onclick="clearData()">🗑️ Clear Data</button>
+                <button onclick="quickAddCourse()">⚡ Quick Add</button>
+            </div>
+        </section>
+<section id="courses">
+            <h2>Your Courses</h2>
+<div class="courses-header">
+                <select id="sort-courses">
+                    <option value="name">Sort by Name</option>
+                    <option value="examDate">Exam Date</option>
+                    <option value="complexity">Complexity</option>
+                </select>
+                <button id="bulk-delete" disabled>Delete Selected</button>
+            </div>
+            <div id="course-list"></div>
+            <label><input type="checkbox" id="select-all"> Select All</label>
+            <button id="add-course">+ Add Course</button>
+            <div id="course-modal" class="modal" style="display:none;">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h3>Add New Course</h3>
+                    <form id="course-form">
+                        <div>
+                            <label for="subject-select">Subject:</label>
+                            <select id="subject-select">
+                                <option value="">Choose or custom</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="course-name">Course Name:</label>
+                            <input type="text" id="course-name" required>
+                        </div>
+                        <div>
+                            <label for="exam-date">Exam Date:</label>
+                            <input type="date" id="exam-date" required>
+                        </div>
+                        <div>
+                            <label for="complexity">Complexity (1-10):</label>
+                            <input type="number" id="complexity" min="1" max="10" value="5" required>
+                        </div>
+                        <div>
+                            <label for="scores">Mock Scores (comma separated):</label>
+                            <input type="text" id="scores" placeholder="80,75,90">
+                        </div>
+                        <button type="submit">Add Course</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+        <section id="analytics">
+            <h2>Learning Patterns</h2>
+            <div class="section-header">
+                <button id="analyze-btn">🔍 Analyze Stats</button>
+                <button id="progress-btn">📈 Progress Chart</button>
+                <button id="weakness-btn">🎯 Weak Areas</button>
+                <button id="predict-btn">🔮 Exam Predict</button>
+            </div>
+            <div id="analytics-results"></div>
+            <canvas id="progress-chart" width="400" height="200" style="display:none; max-width:100%;"></canvas>
+        </section>
+        <section id="recommendations">
+            <h2>Study Materials & Resources</h2>
+            <div class="section-header">
+                <button id="rec-btn">📚 AI Recs</button>
+                <button onclick="window.open('notes.html')">📋 Notes & Videos</button>
+                <button id="favorites-btn">⭐ Favorites</button>
+                <button id="notes-btn">📝 Generate Notes</button>
+                <select id="material-filter">
+                    <option>All</option>
+                    <option>Video</option>
+                    <option>Book</option>
+                    <option>Quiz</option>
+                </select>
+            </div>
+            <div id="rec-results"></div>
+            <div id="favorites-list"></div>
+        </section>
+        <section id="online-courses">
+            <h2>Online Classes & Courses</h2>
+            <button id="online-rec-btn">🎓 Get Recs</button>
+            <div id="online-results">
+                <p>Popular platforms:</p>
+                <ul>
+                    <li><a href="https://www.coursera.org" target="_blank">Coursera</a></li>
+                    <li><a href="https://www.udemy.com" target="_blank">Udemy</a></li>
+                    <li><a href="https://www.edx.org" target="_blank">edX</a></li>
+                    <li><a href="https://www.khanacademy.org" target="_blank">Khan Academy</a></li>
+                </ul>
+            </div>
+        </section>
+        <section id="questions">
+            <h2>Practice Questions</h2>
+            <button id="quiz-btn">❓ Generate Questions</button>
+            <div id="quiz-results"></div>
+        </section>
+        <section id="schedule">
+            <h2>Study Schedule</h2>
+            <button id="schedule-btn">📅 Generate Schedule</button>
+            <div id="schedule-results"></div>
+        </section>
+    </main>
+        </main>
+    </div>
+    <script src="script.js"></script>
+<footer style="text-align: center; padding: 2rem; background: rgba(0,0,0,0.1); margin-top: 2rem;">
+    <h4>Customer Care</h4>
+    <p>Email: <a href="mailto:support@mentalhealthstudy.ai">support@mentalhealthstudy.ai</a></p>
+    <p>Phone: +1 (555) STUDY-APP</p>
+    <p>Help: <a href="https://mentalhealthstudy.ai/help" target="_blank">Help Center</a></p>
+    <p>&copy; 2024 Mental Health Study Assistant. Made with ❤️ for students.</p>
+</footer>
+<div id="chat-bot" class="chat-icon">
+    <div class="chat-bubble">💬</div>
+    <div id="chat-window" class="chat-window">
+        <div class="chat-header">
+            <span>AI Study Bot</span>
+            <button id="close-chat">×</button>
+        </div>
+        <div id="chat-messages"></div>
+        <div class="chat-input">
+            <input type="text" id="chat-input" placeholder="Ask about study tips...">
+            <button id="send-chat">Send</button>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('chat-bot').onclick = () => document.getElementById('chat-window').classList.toggle('open');
+document.getElementById('close-chat').onclick = () => document.getElementById('chat-window').classList.remove('open');
+</script>
+
+<style>
+#chat-bot {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    z-index: 10000;
+    display: none;
+}
+
+.chat-icon {
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(45deg, #4f46e5, #7c3aed);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(79,70,229,0.4);
+    animation: pulse 2s infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.chat-window {
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+    width: 350px;
+    height: 400px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    transform: scale(0);
+    transform-origin: bottom right;
+    transition: all 0.3s ease;
+    display: none;
+}
+
+.chat-window.open {
+    display: block;
+    transform: scale(1);
+}
+
+.chat-header {
+    padding: 1rem;
+    border-radius: 20px 20px 0 0;
+    background: linear-gradient(45deg, #4f46e5, #7c3aed);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#chat-messages {
+    height: 280px;
+    overflow-y: auto;
+    padding: 1rem;
+    background: #f8f9fa;
+}
+
+.chat-input {
+    padding: 1rem;
+    border-top: 1px solid #eee;
+    display: flex;
+    gap: 0.5rem;
+}
+
+#chat-input {
+    flex: 1;
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    outline: none;
+}
+
+#send-chat {
+    background: #10b981;
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    font-size: 0.9rem;
+}
+</style>
+
+</body>
+</html>
